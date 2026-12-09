@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Full-bleed background color for maskable icons -->
+  <rect width="512" height="512" fill="#000000" />
+  
+  <!-- Green Outer Border -->
+  <circle cx="256" cy="256" r="216" fill="none" stroke="#1CA751" stroke-width="4px" />
+
+  <!-- The Two Celebrating Figures with Graduation Caps (scaled to fit well inside the safe area) -->
+  <g transform="translate(256, 240) scale(0.92) translate(-256, -240)">
+    <!-- Main Bigger Body (Upper Right) -->
+    <g transform="translate(256, 175) scale(1.1) translate(-238, -185)">
+      <path d="M 190,110 C 220,160 300,190 320,130 C 335,90 280,60 230,90 C 270,120 290,170 240,220 C 200,260 210,260 220,256 C 270,240 330,190 310,110 C 290,170 220,150 190,110 Z" fill="#62A047" />
+      <circle cx="262" cy="132" r="16" fill="#62A047" />
+      <polygon points="262,85 232,100 262,115 292,100" fill="#62A047" />
+      <polygon points="247,106 247,114 277,114 277,106" fill="#000000" />
+      
+      <!-- Lesser Figure Body (Lower Left) -->
+      <path d="M 225,175 C 200,210 150,220 145,180 C 140,150 175,130 210,150 C 180,170 160,210 195,245 C 220,270 238,272 230,268 C 185,250 145,220 165,170 C 180,210 210,200 225,175 Z" fill="#62A047" />
+      <circle cx="175" cy="216" r="12" fill="#62A047" />
+      <polygon points="175,182 153,193 175,204 197,193" fill="#62A047" />
+      <polygon points="164,198 164,204 186,204 186,198" fill="#000000" />
+    </g>
+
+    <!-- Typography: TRIYUGA -->
+    <text x="256" y="362" font-family="system-ui, -apple-system, 'SF Pro Display', Roboto, Helvetica, sans-serif" font-weight="900" font-size="58" fill="#1CA751" text-anchor="middle" letter-spacing="1">TRIYUGA</text>
+    
+    <!-- Typography: Classes -->
+    <text x="256" y="410" font-family="system-ui, -apple-system, 'SF Pro Text', Roboto, Helvetica, sans-serif" font-weight="600" font-size="26" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.5">Classes</text>
+  </g>
+</svg>

@@ -1,0 +1,2 @@
+ALTER TABLE public.syllabus_chapters
+ADD COLUMN IF NOT EXISTS completed BOOLEAN DEFAULT FALSE NOT NULL;

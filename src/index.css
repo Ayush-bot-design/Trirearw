@@ -1,0 +1,1135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Boosted Quicksand Font-Weight Scale (native variable wght axis 500–700) */
+  --font-weight-thin: 500;
+  --font-weight-extralight: 500;
+  --font-weight-light: 550;
+  --font-weight-normal: 600;
+  --font-weight-medium: 650;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+
+  /* Refractive Spatial Glass Surface & Semantic Palette */
+  --color-background: #eceef2;
+  --color-foreground: #0f172a;
+
+  --color-card: rgba(255, 255, 255, 0.48);
+  --color-card-foreground: #0f172a;
+
+  --color-popover: rgba(255, 255, 255, 0.72);
+  --color-popover-foreground: #0f172a;
+
+  --color-primary: #234b8c;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: rgba(241, 245, 249, 0.56);
+  --color-secondary-foreground: #0f172a;
+
+  --color-muted: rgba(241, 245, 249, 0.52);
+  --color-muted-foreground: #64748b;
+
+  --color-accent: rgba(254, 243, 199, 0.72);
+  --color-accent-foreground: #b45309;
+
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+
+  --color-warning: #f2b23e;
+  --color-warning-foreground: #ffffff;
+
+  --color-success: #16a34a;
+  --color-success-foreground: #ffffff;
+
+  --color-info: #0ea5e9;
+  --color-info-foreground: #ffffff;
+
+  --color-border: rgba(255, 255, 255, 0.72);
+  --color-input: rgba(255, 255, 255, 0.75);
+  --color-ring: #234b8c;
+
+  --radius-sm: 0.625rem; /* 10px */
+  --radius: 0.875rem;    /* 14px */
+  --radius-md: 1rem;     /* 16px */
+  --radius-lg: 1.25rem;  /* 20px */
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Optical Refraction Tokens (Locked 60 FPS GPU Budget) */
+  --glass-backdrop: blur(10px) saturate(165%);
+  --glass-backdrop-row: none;
+  --glass-backdrop-btn: none;
+  --glass-sheen-card: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.24) 46%,
+    rgba(235, 244, 255, 0.42) 100%
+  );
+  --glass-sheen-row: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.28) 54%,
+    rgba(238, 245, 255, 0.44) 100%
+  );
+  --glass-sheen-crystal: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(235, 244, 255, 0.48) 100%
+  );
+}
+
+@layer base {
+  :root {
+    font: 600 100%/1.5 "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+    background-color: #eceef2;
+    color: #0f172a;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-weight: 600;
+  }
+
+  body {
+    @apply antialiased selection:bg-primary/20 selection:text-primary;
+  }
+
+  /* Optical Typography: Bold desktop titles & strong hierarchy */
+  h1,
+  .apple-display,
+  .desktop-page-title {
+    @apply font-sans font-bold text-slate-900;
+    font-weight: 700;
+    text-shadow: 0 0 0.35px currentColor;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  .desktop-page-title {
+    font-size: 1.875rem; /* 30px */
+  }
+
+  h2 {
+    @apply font-sans font-bold text-slate-900;
+    font-weight: 700;
+    text-shadow: 0 0 0.25px currentColor;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-sans font-bold text-slate-900;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
+  }
+}
+
+/* Optical extra-bold reinforcement for Quicksand 700 cap on heavy accents */
+.font-extrabold,
+.font-black {
+  text-shadow: 0 0 0.3px currentColor;
+}
+
+/* ============================================================================
+   REFRACTIVE PURE GLASS UI SYSTEM (Cards, Buttons, Lists, Controls, Modals)
+   ============================================================================ */
+
+/* 1. Spatial Atmospheric Canvas */
+.spatial-canvas,
+.desktop-canvas {
+  background-color: transparent;
+}
+
+/* 2. Floating Frosted Glass Dock & Magnet Tiles */
+.glass-dock,
+.macos-source-list {
+  background: var(--glass-sheen-card);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 20px 48px -12px rgba(15, 23, 42, 0.14),
+    0 4px 16px -4px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 2px rgba(148, 179, 224, 0.22);
+}
+
+.glass-magnet-tile {
+  background: var(--glass-sheen-crystal);
+  backdrop-filter: blur(10px) saturate(165%);
+  -webkit-backdrop-filter: blur(10px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  color: #334155;
+  box-shadow:
+    0 8px 20px -6px rgba(15, 23, 42, 0.13),
+    0 2px 6px -1px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 1px 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(148, 179, 224, 0.24);
+}
+
+.glass-magnet-tile-active {
+  background: linear-gradient(
+    152deg,
+    rgba(30, 36, 50, 0.90) 0%,
+    rgba(15, 19, 29, 0.94) 56%,
+    rgba(10, 14, 22, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  box-shadow:
+    0 14px 28px -8px rgba(15, 23, 42, 0.38),
+    0 4px 10px -2px rgba(15, 23, 42, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1.5px rgba(0, 0, 0, 0.4);
+}
+
+.macos-nav-item {
+  border-radius: 9999px;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.macos-nav-item:active {
+  transform: scale(0.97);
+}
+
+.macos-nav-item-active {
+  background: linear-gradient(155deg, rgba(46, 98, 186, 0.92) 0%, rgba(28, 66, 134, 0.90) 100%);
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px -5px rgba(37, 99, 235, 0.48),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36);
+}
+
+/* 3. Refractive Pure Glass Header */
+.macos-unified-toolbar,
+.glass-header {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(246, 249, 254, 0.56) 100%
+  );
+  backdrop-filter: blur(12px) saturate(165%);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 24px -10px rgba(15, 23, 42, 0.08),
+    0 1px 0 rgba(148, 178, 224, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* 4. Refractive Pure Glass Cards (Crystal Light Refraction & Specular Bevels) */
+.glass-card,
+.apple-card {
+  background: var(--glass-sheen-card);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  contain: layout style;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 18px 42px -14px rgba(15, 23, 42, 0.12),
+    0 4px 12px -3px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 1px 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(148, 179, 224, 0.24);
+  transition:
+    border-color 180ms ease,
+    box-shadow 200ms var(--ease-out);
+}
+
+.glass-card-interactive {
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms ease,
+    box-shadow 200ms var(--ease-out),
+    background 180ms ease;
+}
+
+.glass-card-interactive:active {
+  transform: scale(0.985);
+}
+
+/* 5. Floating Refractive Glass Lists & Data Table Rows */
+.glass-row {
+  background: var(--glass-sheen-row);
+  contain: layout style;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 20px -8px rgba(15, 23, 42, 0.09),
+    0 2px 5px -1px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1.5px rgba(148, 179, 224, 0.22);
+  transition:
+    transform 160ms var(--ease-out),
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.glass-roster-table,
+.floating-glass-table {
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+}
+
+.glass-roster-row,
+.floating-glass-row {
+  background: transparent;
+  border-radius: 16px;
+}
+
+.glass-roster-row > td,
+.floating-glass-row > td {
+  background: var(--glass-sheen-row);
+  border-top: 1px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(186, 205, 232, 0.48);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1.5px rgba(148, 179, 224, 0.16),
+    0 6px 14px -8px rgba(15, 23, 42, 0.10);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.glass-roster-row > td:first-child,
+.floating-glass-row > td:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.92);
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  box-shadow:
+    inset 1px 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1.5px rgba(148, 179, 224, 0.16),
+    0 6px 14px -8px rgba(15, 23, 42, 0.10);
+}
+
+.glass-roster-row > td:last-child,
+.floating-glass-row > td:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.92);
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+/* 6. Refractive Pure Glass Buttons */
+.glass-btn-primary {
+  background: linear-gradient(
+    155deg,
+    rgba(50, 102, 192, 0.92) 0%,
+    rgba(31, 71, 142, 0.90) 54%,
+    rgba(22, 54, 112, 0.95) 100%
+  );
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 10px 24px -8px rgba(35, 75, 140, 0.48),
+    0 2px 6px -1px rgba(15, 23, 42, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.46),
+    inset 0 -1px 1.5px rgba(10, 26, 62, 0.28);
+}
+
+.glass-btn-crystal {
+  background: var(--glass-sheen-crystal);
+  color: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 8px 20px -7px rgba(15, 23, 42, 0.11),
+    0 2px 5px -1px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 1px 0 1px rgba(255, 255, 255, 0.68),
+    inset 0 -1px 1.5px rgba(148, 179, 224, 0.24);
+}
+
+.glass-btn-secondary {
+  background: linear-gradient(
+    150deg,
+    rgba(241, 245, 249, 0.66) 0%,
+    rgba(226, 232, 240, 0.42) 52%,
+    rgba(248, 250, 252, 0.56) 100%
+  );
+  color: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 6px 16px -6px rgba(15, 23, 42, 0.09),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1.5px rgba(148, 163, 184, 0.20);
+}
+
+.glass-btn-destructive {
+  background: linear-gradient(
+    155deg,
+    rgba(244, 63, 94, 0.92) 0%,
+    rgba(225, 29, 72, 0.90) 54%,
+    rgba(190, 18, 60, 0.95) 100%
+  );
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 10px 24px -8px rgba(225, 29, 72, 0.44),
+    0 2px 6px -1px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 1.5px rgba(120, 10, 35, 0.28);
+}
+
+.glass-btn-ghost {
+  background: transparent;
+  color: #334155;
+  border: 1px solid transparent;
+}
+
+/* 7. Refractive Controls, Inputs & Popovers */
+.glass-control {
+  background: var(--glass-sheen-crystal);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 12px;
+  box-shadow:
+    0 6px 16px -6px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1.5px rgba(148, 179, 224, 0.20);
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.glass-control:active {
+  transform: scale(0.97);
+}
+
+.glass-input {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.38) 60%,
+    rgba(240, 246, 255, 0.50) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 12px -4px rgba(15, 23, 42, 0.07),
+    inset 0 1.5px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(148, 179, 224, 0.18);
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.glass-input:focus,
+.glass-input:focus-visible {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.64) 100%
+  );
+  border-color: rgba(37, 99, 235, 0.45);
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.14),
+    0 6px 16px -6px rgba(35, 75, 140, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.glass-popover {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.60) 52%,
+    rgba(238, 245, 255, 0.74) 100%
+  );
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 24px 52px -12px rgba(15, 23, 42, 0.22),
+    0 6px 18px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 2px rgba(148, 179, 224, 0.24);
+}
+
+/* 8. Refractive Segmented Trough & Active Crystal Lens */
+.glass-trough {
+  background: linear-gradient(
+    180deg,
+    rgba(203, 213, 225, 0.36) 0%,
+    rgba(226, 232, 240, 0.28) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  padding: 3px;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.glass-trough-pill {
+  border-radius: 9px;
+  transition:
+    transform 160ms var(--ease-out),
+    color 250ms var(--ease-in-out),
+    background 250ms var(--ease-in-out),
+    box-shadow 250ms var(--ease-in-out);
+}
+
+.glass-trough-pill:active {
+  transform: scale(0.97);
+}
+
+.glass-trough-pill[data-state="active"],
+.glass-trough-pill-active {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.66) 55%,
+    rgba(238, 245, 255, 0.82) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    0 4px 12px -3px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+  color: #0f172a !important;
+}
+
+.apple-segmented-active-copy {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.64) 55%,
+    rgba(238, 245, 255, 0.82) 100%
+  );
+  box-shadow:
+    0 3px 10px -2px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: clip-path 250ms var(--ease-in-out);
+}
+
+/* 9. Attendance Status Toggles (Translucent Crystal Lenses) */
+.glass-status-btn {
+  border-radius: 9999px;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.glass-status-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.glass-toggle-p {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #047857 !important;
+  border: 1px solid rgba(16, 185, 129, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.glass-toggle-a {
+  background: rgba(244, 63, 94, 0.16) !important;
+  color: #be123c !important;
+  border: 1px solid rgba(244, 63, 94, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.glass-toggle-l {
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #b45309 !important;
+  border: 1px solid rgba(245, 158, 11, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.glass-toggle-e {
+  background: rgba(14, 165, 233, 0.16) !important;
+  color: #0369a1 !important;
+  border: 1px solid rgba(14, 165, 233, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.glass-toggle-x {
+  background: rgba(100, 116, 139, 0.14) !important;
+  color: #334155 !important;
+  border: 1px solid rgba(100, 116, 139, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* 10. Centered Modals, Trigger-Anchored Popovers, Tooltips, Drawers, Toasts */
+.glass-modal,
+.apple-modal {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(242, 247, 255, 0.84) 100%
+  );
+  backdrop-filter: blur(28px) saturate(210%) contrast(1.05);
+  -webkit-backdrop-filter: blur(28px) saturate(210%) contrast(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 28px 64px -14px rgba(15, 23, 42, 0.24),
+    0 8px 22px -6px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(148, 179, 224, 0.22);
+}
+
+.apple-modal {
+  transform-origin: center;
+  will-change: opacity, transform;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+@starting-style {
+  .apple-modal {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.apple-modal[data-state="open"] {
+  animation: appleModalIn 220ms var(--ease-out) forwards;
+}
+
+.apple-modal[data-state="closed"] {
+  animation: appleModalOut 160ms ease-out forwards;
+}
+
+@keyframes appleModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes appleModalOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.apple-backdrop {
+  will-change: opacity;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.apple-backdrop[data-state="open"] {
+  animation: appleFadeIn 220ms var(--ease-out) forwards;
+}
+
+.apple-backdrop[data-state="closed"] {
+  animation: appleFadeOut 160ms ease-out forwards;
+}
+
+@keyframes appleFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes appleFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ============================================================================
+   UNIVERSAL 60 FPS GPU FADE-IN / FADE-OUT SYSTEM (Pages, Tabs, Profiles, Views)
+   Uses compositor-only opacity so fixed overlays never break and frame rate stays 60 FPS
+   ============================================================================ */
+
+.app-fade-in,
+.animate-in.fade-in {
+  animation: appleFadeIn 220ms var(--ease-out) both;
+}
+
+.app-fade-out {
+  animation: appleFadeOut 130ms ease-out forwards;
+  pointer-events: none;
+}
+
+.app-tab-panel {
+  will-change: opacity;
+  animation: appleFadeIn 210ms var(--ease-out) both;
+}
+
+.app-tab-panel[data-exiting="true"] {
+  animation: appleFadeOut 115ms ease-out forwards;
+  pointer-events: none;
+}
+
+/* Keep Radix TabsContent visible solely during its 115ms GPU fade-out */
+.app-tab-panel[data-exiting="true"][hidden] {
+  display: block !important;
+}
+
+/* Trigger-Anchored Popover */
+.apple-popover {
+  transform-origin: var(--transform-origin, top right);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+@starting-style {
+  .apple-popover {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.apple-popover[data-starting-style],
+.apple-popover[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Collapsed Rail Tooltip */
+.apple-tooltip {
+  transform-origin: var(--transform-origin, left center);
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    transform 125ms var(--ease-out),
+    opacity 125ms var(--ease-out);
+}
+
+.apple-tooltip[data-visible="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.apple-tooltip[data-instant="true"] {
+  transition-duration: 0ms !important;
+}
+
+/* Toasts */
+.apple-toast {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+@starting-style {
+  .apple-toast {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  .apple-toast[data-edge="top"] {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+.apple-toast[data-closing="true"] {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.apple-toast[data-edge="top"][data-closing="true"] {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+/* Hold-to-Confirm Destructive Actions */
+.hold-confirm-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.hold-confirm-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.hold-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(153, 27, 27, 0.36);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 200ms var(--ease-out);
+}
+
+.hold-confirm-btn[data-holding="true"] .hold-confirm-overlay {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 2s linear;
+}
+
+/* Pressable button helper */
+.apple-pressable {
+  transition: transform 160ms var(--ease-out);
+}
+
+.apple-pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* 11. Tabular Numerals Discipline */
+.tabular-nums-metric,
+.tabular-nums-strict,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.spring-transition {
+  transition:
+    opacity 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+/* Scrollbar clean hide utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================================
+   DESKTOP POINTER HOVER GATING (Luminous Specular Refraction Hover States)
+   ============================================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-magnet-tile:hover {
+    z-index: 30;
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(255, 255, 255, 0.48) 50%,
+      rgba(235, 244, 255, 0.68) 100%
+    );
+    border-color: rgba(255, 255, 255, 1);
+    color: #0f172a;
+    box-shadow:
+      0 16px 32px -8px rgba(15, 23, 42, 0.20),
+      0 4px 12px -2px rgba(15, 23, 42, 0.09),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1.5px 2px rgba(148, 179, 224, 0.30);
+  }
+
+  .glass-magnet-tile-active:hover {
+    z-index: 30;
+  }
+
+  .macos-nav-item:hover:not(.macos-nav-item-active) {
+    background: rgba(255, 255, 255, 0.45);
+    color: #0f172a;
+  }
+
+  .glass-card-interactive:hover {
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.34) 48%,
+      rgba(235, 244, 255, 0.52) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 22px 48px -14px rgba(15, 23, 42, 0.16),
+      0 6px 16px -4px rgba(35, 75, 140, 0.08),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1.5px 2px rgba(148, 179, 224, 0.30);
+  }
+
+  .glass-row:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(255, 255, 255, 0.46) 54%,
+      rgba(238, 245, 255, 0.62) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 12px 26px -8px rgba(15, 23, 42, 0.13),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 1.5px rgba(148, 179, 224, 0.28);
+  }
+
+  .glass-roster-row:hover > td,
+  .floating-glass-row:hover > td {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.76) 0%,
+      rgba(255, 255, 255, 0.48) 54%,
+      rgba(238, 245, 255, 0.64) 100%
+    );
+    border-top-color: rgba(255, 255, 255, 1);
+    border-bottom-color: rgba(148, 179, 224, 0.56);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 1.5px rgba(148, 179, 224, 0.22),
+      0 10px 22px -8px rgba(15, 23, 42, 0.13);
+  }
+
+  .glass-roster-row:hover > td:first-child,
+  .floating-glass-row:hover > td:first-child {
+    border-left-color: rgba(255, 255, 255, 1);
+  }
+
+  .glass-roster-row:hover > td:last-child,
+  .floating-glass-row:hover > td:last-child {
+    border-right-color: rgba(255, 255, 255, 1);
+  }
+
+  .glass-btn-primary:hover {
+    background: linear-gradient(
+      155deg,
+      rgba(56, 112, 206, 0.94) 0%,
+      rgba(35, 79, 156, 0.90) 54%,
+      rgba(25, 62, 128, 0.96) 100%
+    );
+    box-shadow:
+      0 14px 30px -8px rgba(35, 75, 140, 0.56),
+      0 4px 10px -2px rgba(15, 23, 42, 0.14),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+      inset 0 -1px 1.5px rgba(10, 26, 62, 0.30);
+  }
+
+  .glass-btn-crystal:hover {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.80) 0%,
+      rgba(255, 255, 255, 0.42) 50%,
+      rgba(235, 244, 255, 0.64) 100%
+    );
+    border-color: rgba(255, 255, 255, 1);
+    color: #0f172a;
+    box-shadow:
+      0 12px 26px -7px rgba(15, 23, 42, 0.15),
+      0 3px 8px -2px rgba(15, 23, 42, 0.06),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 1.5px rgba(148, 179, 224, 0.28);
+  }
+
+  .glass-btn-secondary:hover {
+    background: linear-gradient(
+      150deg,
+      rgba(241, 245, 249, 0.78) 0%,
+      rgba(226, 232, 240, 0.52) 52%,
+      rgba(248, 250, 252, 0.68) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+  }
+
+  .glass-btn-destructive:hover {
+    background: linear-gradient(
+      155deg,
+      rgba(251, 78, 108, 0.94) 0%,
+      rgba(225, 29, 72, 0.92) 54%,
+      rgba(190, 18, 60, 0.96) 100%
+    );
+    box-shadow:
+      0 14px 30px -8px rgba(225, 29, 72, 0.52),
+      0 4px 10px -2px rgba(15, 23, 42, 0.12),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.54);
+  }
+
+  .glass-btn-ghost:hover {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.66) 0%,
+      rgba(255, 255, 255, 0.36) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #0f172a;
+    box-shadow:
+      0 4px 12px -4px rgba(15, 23, 42, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .glass-control:hover {
+    border-color: rgba(255, 255, 255, 1);
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.80) 0%,
+      rgba(255, 255, 255, 0.42) 50%,
+      rgba(235, 244, 255, 0.62) 100%
+    );
+    box-shadow:
+      0 10px 22px -7px rgba(15, 23, 42, 0.13),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1);
+  }
+
+  .glass-input:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.66) 0%,
+      rgba(255, 255, 255, 0.48) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.98);
+  }
+
+  .glass-status-btn:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.62);
+    border-color: rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* ============================================================================
+   ACCESSIBILITY: REDUCED MOTION, REDUCED TRANSPARENCY & HIGH CONTRAST
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .glass-card,
+  .glass-card-interactive,
+  .glass-row,
+  .glass-roster-row,
+  .floating-glass-row,
+  .macos-nav-item,
+  .glass-trough-pill,
+  .glass-status-btn,
+  .apple-pressable,
+  .apple-popover,
+  .apple-tooltip,
+  .apple-modal,
+  .apple-backdrop,
+  .apple-toast,
+  .hold-confirm-btn,
+  .spring-transition {
+    transition: opacity 200ms ease, background-color 150ms ease, border-color 150ms ease !important;
+    transform: none !important;
+  }
+
+  .apple-modal[data-state="open"] {
+    animation: appleFadeIn 200ms ease forwards !important;
+  }
+
+  .apple-modal[data-state="closed"] {
+    animation: appleFadeOut 150ms ease forwards !important;
+  }
+
+  .app-fade-in,
+  .animate-in.fade-in,
+  .app-tab-panel {
+    animation: appleFadeIn 120ms ease both !important;
+  }
+
+  .app-fade-out,
+  .app-tab-panel[data-exiting="true"] {
+    animation: appleFadeOut 90ms ease forwards !important;
+  }
+
+  .glass-card-interactive:hover,
+  .glass-card-interactive:active,
+  .macos-nav-item:active,
+  .glass-control:active,
+  .glass-status-btn:active,
+  .apple-pressable:active,
+  .hold-confirm-btn:active {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .macos-source-list,
+  .glass-magnet-tile,
+  .glass-magnet-tile-hover {
+    background: #f6f7f9 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .macos-unified-toolbar,
+  .glass-header,
+  .glass-modal,
+  .apple-modal,
+  .glass-popover,
+  .glass-card,
+  .glass-row,
+  .glass-roster-row > td,
+  .floating-glass-row > td,
+  .glass-btn-crystal,
+  .glass-control,
+  .glass-input {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: rgba(15, 23, 42, 0.16) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .macos-source-list,
+  .macos-unified-toolbar,
+  .glass-header,
+  .glass-modal,
+  .apple-modal,
+  .glass-popover,
+  .glass-card,
+  .glass-row,
+  .glass-roster-row > td,
+  .floating-glass-row > td,
+  .glass-btn-crystal,
+  .glass-magnet-tile,
+  .glass-input,
+  .glass-control {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.35) !important;
+  }
+}

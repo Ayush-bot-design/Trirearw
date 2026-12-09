@@ -1,0 +1,8 @@
+{
+  "name": "Student Management Dashboard",
+  "description": "Comprehensive student management dashboard tracking batches, ledger accounts, student fees, enquiries, staff schedules, and expenses with Supabase.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
